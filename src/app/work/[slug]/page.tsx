@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -21,7 +22,7 @@ export async function generateMetadata({
   return pageMetadata({
     path: `/work/${slug}`,
     title: `${study.title} · 이명필`,
-    description: study.lead,
+    description: study.cardSummary,
     image: `/og/${slug}.png`,
   });
 }
@@ -38,6 +39,14 @@ export default async function WorkDetail({ params }: PageProps) {
       id="main-content"
       className={`case-page theme-${study.accent}`}
     >
+      <PageSchema
+        project={{
+          path: `/work/${study.slug}`,
+          title: study.title,
+          summary: study.cardSummary,
+          image: `/og/${study.slug}.png`,
+        }}
+      />
       <section className="case-hero shell">
         <Link className="back-link" href="/#work">
           ← 모든 프로젝트

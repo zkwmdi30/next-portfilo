@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +9,7 @@ import { profile } from "@/content/profile";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
@@ -19,12 +21,23 @@ export default function Header() {
         button.current?.focus();
       }
     };
+    const closeOutside = (event: Event) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        setOpen(false);
+      }
+    };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
   }, [open]);
 
   return (
-    <header className="site-header">
+    <header ref={header} className="site-header">
       <div className="shell header-inner">
         <Link
           className="brand"
@@ -32,12 +45,15 @@ export default function Header() {
           aria-label="이명필 홈"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            m<span>.</span>
-          </span>
-          <span>
-            이명필
-          </span>
+          <Image
+            className="brand-mark"
+            src="/icon.svg"
+            width={36}
+            height={36}
+            unoptimized
+            alt=""
+          />
+          <span>{profile.name}</span>
         </Link>
         <button
           ref={button}

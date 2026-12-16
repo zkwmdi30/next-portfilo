@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./landing.css";
+import "./details.css";
 import Header from "./Header";
 import Footer from "@/components/Footer";
 import { profile } from "@/content/profile";

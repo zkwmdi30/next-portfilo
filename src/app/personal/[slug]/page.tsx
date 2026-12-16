@@ -1,3 +1,4 @@
+import PageSchema from "@/components/PageSchema";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -42,6 +43,14 @@ export default async function PersonalProjectDetail({ params }: PageProps) {
       tabIndex={-1}
       className={`personal-page personal-page--${project.slug}`}
     >
+      <PageSchema
+        project={{
+          path: `/personal/${project.slug}`,
+          title: project.title,
+          summary: project.summary,
+          image: `/og/${project.slug}.png`,
+        }}
+      />
       <section className="personal-hero shell">
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Native navigation avoids a duplicated fragment on the cached home route. */}
         <a href="/#personal" className="back-link">

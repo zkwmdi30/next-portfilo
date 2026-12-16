@@ -40,7 +40,7 @@ npm run assets:generate
 
 다른 서버를 사용하면 `PREVIEW_URL`을 지정합니다. 생성된 미리보기는 3쪽이어야 하며 페이지 분할과 한글을 확인합니다. 실제 다운로드 파일을 교체할 때는 확정된 PDF를 `public/resume.pdf`에 복사합니다.
 
-PDF를 변경하지 않고 공유 이미지 6개만 갱신할 때는 `npm run assets:generate -- --social-only`를 사용합니다.
+PDF를 변경하지 않고 공유 이미지 7개(홈, 이력서, 프로젝트 5개)만 갱신할 때는 `npm run assets:generate -- --social-only`를 사용합니다.
 
 ## 사이트 주소와 검색 설정
 
@@ -51,7 +51,7 @@ SITE_URL=https://your-actual-domain.example npm run build
 npm run start
 ```
 
-공개 주소를 설정하지 않은 환경에서는 실제 요청의 호스트로 canonical·공유 이미지·sitemap 주소를 만듭니다. 주소를 설정하면 정적 생성이 가능하므로 운영 환경에서는 공식 도메인 지정이 권장됩니다. 별도의 미리보기 도메인보다 공식 도메인을 우선합니다.
+공개 주소를 설정하지 않은 환경에서는 실제 요청의 호스트로 canonical·공유 이미지·구조화 데이터·sitemap 주소를 만듭니다. 주소를 설정하면 정적 생성이 가능하므로 운영 환경에서는 공식 도메인 지정이 권장됩니다. 별도의 미리보기 도메인보다 공식 도메인을 우선합니다.
 
 ## 검증
 
@@ -62,7 +62,7 @@ npm run typecheck
 npm run test:e2e
 ```
 
-Playwright는 포트 3100에서 프로덕션 서버를 실행하고 데스크톱·모바일의 사례 이동, 다운로드, 메뉴, 키보드 탐색, 가로 넘침, axe 접근성, 공유 이미지와 404를 검사합니다. GitHub Actions에서도 같은 검증을 수행합니다. CI의 `portfolio.example`은 테스트용 주소이며 배포 주소로 사용하지 않습니다.
+Playwright는 포트 3100에서 프로덕션 서버를 실행하고 데스크톱·모바일의 사례 이동, 다운로드, 메뉴, 키보드 탐색, 가로 넘침, axe 접근성, 공유 이미지와 404를 검사합니다. 추가로 `tests/audit.spec.ts`에서 320~1440px의 10개 너비, 가로 모드 메뉴, 구조화 데이터와 개인 프로젝트 원본 이미지의 지연 로딩을 확인합니다. GitHub Actions에서도 같은 검증을 수행합니다. CI의 `portfolio.example`은 테스트용 주소이며 배포 주소로 사용하지 않습니다.
 
 ## 폰트
 

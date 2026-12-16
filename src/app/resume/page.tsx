@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     path: "/resume",
     title: "이력서 · 이명필",
     description: profile.summary,
-    image: "/og.png",
+    image: "/og/resume.png",
   });
 }
 

@@ -243,8 +243,11 @@ test("production metadata and all share images resolve", async ({
       );
     }
   }
+  const icon = await request.get("/icon.svg");
+  expect(icon.headers()["content-type"]).toContain("image/svg+xml");
   for (const image of [
     "/og.png",
+    "/og/resume.png",
     ...[...slugs, ...personalSlugs].map((slug) => `/og/${slug}.png`),
   ]) {
     const response = await request.get(image);
@@ -257,4 +260,38 @@ test("production metadata and all share images resolve", async ({
   expect((await request.get("/robots.txt")).ok()).toBeTruthy();
   expect((await request.get("/work/not-a-project")).status()).toBe(404);
   expect((await request.get("/personal/not-a-project")).status()).toBe(404);
+});
+
+test("personal screenshots fit the dialog and zoom at the selected point", async ({
+  page, isMobile,
+}) => {
+  await page.goto("/personal/chinese-vocabulary");
+  const trigger = page.locator("button.personal-screen").first();
+  await trigger.click();
+  const dialog = page.getByRole("dialog");
+  const viewport = dialog.locator(".flowchart-viewport");
+  const image = dialog.getByRole("img");
+  await image.evaluate((el) => (el as HTMLImageElement).decode());
+  expect(await viewport.evaluate((el) => el.scrollHeight <= el.clientHeight + 1)).toBe(true);
+  if (isMobile) await image.tap();
+  else await image.click();
+  await expect(viewport).toHaveAttribute("data-zoomed", "true");
+  const top = await viewport.evaluate((el) => el.scrollTop);
+  expect(top).toBeGreaterThan(0);
+  if (!isMobile) {
+    const box = (await viewport.boundingBox())!;
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y - 70, { steps: 4 });
+    await page.mouse.up();
+    expect(await viewport.evaluate((el) => el.scrollTop)).toBeGreaterThan(top);
+    await page.mouse.click(x, y);
+  } else {
+    await image.tap();
+  }
+  await expect(viewport).toHaveAttribute("data-zoomed", "false");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
 });

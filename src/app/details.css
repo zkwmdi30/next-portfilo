@@ -1,0 +1,145 @@
+/* Project accents match the previews on the landing page. */
+.case-page, .personal-page {
+  --accent: #a9caff;
+  --edge: color-mix(in srgb, var(--accent) 23%, transparent);
+  --wash: color-mix(in srgb, var(--accent) 8%, #18181d);
+  --panel: #202026;
+  --copy: #d5d4de;
+  background: radial-gradient(ellipse 54% 510px at 86% 0%, var(--edge), transparent);
+}
+.case-page.theme-violet { --accent: #e6b7fb; }
+.case-page.theme-green { --accent: #9ddfc9; }
+.personal-page.personal-page--lart-marketing { --accent: #ffc89a; }
+.personal-page.personal-page--chinese-vocabulary { --accent: #ffa9b2; }
+
+.case-hero, .personal-hero { position: relative; }
+:is(.case-hero, .personal-hero)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 4%;
+  width: 24%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  box-shadow: 0 0 18px 2px var(--edge);
+}
+.case-hero h1, .personal-hero h1 { text-wrap: balance; }
+.case-lead, .personal-lead, .case-content > .prose { color: var(--copy); }
+.tags li, .back-link {
+  border-radius: 40px;
+  background: #ffffff06;
+  padding-inline: 13px;
+  color: var(--copy);
+}
+.back-link { border: 1px solid var(--line); padding-inline: 18px; }
+.back-link:hover, .personal-visual figcaption a { color: var(--accent); }
+.case-facts {
+  border-radius: 18px;
+  border: 1px solid var(--edge);
+  padding: 8px 20px;
+  background: #15151885;
+}
+.case-facts > div:first-child { border: none; }
+.case-facts dd { word-break: keep-all; }
+.personal-hero .button {
+  color: #141418;
+  border-radius: 40px;
+  background: var(--accent);
+}
+.personal-hero .button:hover { background: white; }
+
+.case-overview .project-visual, .case-metrics, .architecture-evidence,
+.public-reference, .outcome-panel, .benchmark, .personal-showcase {
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  background: var(--panel);
+}
+.case-overview .project-visual, .case-page .outcome-panel,
+.personal-page .personal-showcase, .public-reference {
+  background: radial-gradient(ellipse at 90% 110%, var(--edge), transparent 72%), var(--wash);
+  color: var(--ink);
+}
+.public-reference .eyebrow, .public-reference > a, .visual-heading,
+.flow-connector, .architecture-list h3, .execution-flow li > span,
+.personal-showcase-copy > .eyebrow, .personal-process .eyebrow,
+.outcome-panel h3, .case-label h2 { color: var(--accent); }
+.public-reference p:last-child, .visual-caption, .outcome-note { color: var(--copy); }
+.case-metrics { background: var(--line); }
+.case-metrics > div { background: #1b1b20; }
+.flow-node, .flow-tools li {
+  background: #151518c9;
+  color: var(--copy);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.flow-node--primary {
+  border-color: var(--edge);
+  box-shadow: 0 0 20px #0001;
+}
+.flow-node strong, .flow-tools strong { color: var(--ink); }
+.case-system, .personal-process { background: #19191e; }
+.architecture-list > div, .proof-facts > div, .outcome-note,
+.evidence-caption, .personal-steps li, .flowchart-toolbar { border-color: var(--line); }
+.execution-flow li {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  background: var(--panel);
+}
+.execution-flow li > span { font-family: var(--mono); }
+.execution-flow strong { font-size: 17px; }
+.benchmark-track { background: #ffffff0d; }
+.benchmark-track > span { background: #858597; }
+.is-highlight .benchmark-track > span { background: var(--accent); }
+.is-highlight strong, .benchmark > p strong { color: var(--accent); }
+@media (min-width: 961px) {
+  .case-label { position: sticky; top: 120px; align-self: start; }
+}
+@media (max-width: 760px) {
+  .case-facts > div:nth-child(2) { border: none; }
+  .case-facts { padding-inline: 15px; }
+  .case-page, .personal-page { background-size: 150% 530px; background-repeat: no-repeat; background-position: top right; }
+}
+
+/* Screenshots keep their original colors. */
+.evidence-preview, .evidence-document-preview,
+.evidence-preview > .evidence-open-label {
+  background: #18181e;
+  border-color: var(--line);
+}
+.evidence-preview, button.personal-screen {
+  border-radius: 12px;
+  transition: border-color .2s;
+}
+.evidence-preview > .evidence-open-label { color: var(--accent); }
+button.personal-screen { width: 100%; display: block; padding: 0; cursor: zoom-in; }
+.evidence-preview:hover, .personal-visual button.personal-screen:hover { border-color: var(--accent); }
+.flowchart-dialog {
+  border-color: var(--line);
+  border-radius: 18px;
+  background: #101013;
+}
+.flowchart-dialog::backdrop { background: #08080cce; backdrop-filter: blur(8px); }
+.flowchart-toolbar { background: var(--panel); }
+.flowchart-toolbar button, .flowchart-toolbar a {
+  border-radius: 30px;
+  background: #ffffff09;
+  border-color: var(--line);
+}
+.flowchart-toolbar button:hover, .flowchart-toolbar a:hover { border-color: var(--accent); }
+.flowchart-toolbar button:first-child { background: var(--accent); color: #16161a; }
+.flowchart-viewport {
+  container-type: size;
+  flex: 1;
+  display: flex;
+  user-select: none;
+}
+.flowchart-viewport > * {
+  margin: auto;
+  flex: none;
+  align-self: flex-start;
+  cursor: zoom-in;
+}
+.flowchart-viewport[data-zoomed="true"] > * { cursor: grab; }
+.flowchart-viewport[data-zoomed="true"]:active > * { cursor: grabbing; }
+.flowchart-viewport:focus-visible { outline-offset: -3px; }

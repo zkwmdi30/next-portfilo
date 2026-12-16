@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Arrow from "@/components/Arrow";
-import ProjectVisual from "@/components/ProjectVisual";
+import PageSchema from "@/components/PageSchema";
+import ProjectPreview from "@/components/ProjectPreview";
 import PersonalProjectVisual from "@/components/PersonalProjectVisual";
 import { caseStudies } from "@/content/case-studies";
 import { personalProjects } from "@/content/personal-projects";
@@ -22,55 +23,58 @@ export async function generateMetadata(): Promise<Metadata> {
 export default function Home() {
   return (
     <main tabIndex={-1} id="main-content">
+      <PageSchema />
       <section className="hero shell" aria-labelledby="hero-title">
-        <div className="hero-kicker">
-          <span className="eyebrow">ENGINEERING × OWNERSHIP</span>
-          <span className="hero-location">
-            서울, 대한민국
-          </span>
-        </div>
-        <div className="hero-main">
+        <div className="hero-stage">
+          <div className="lightfall" aria-hidden="true">
+            <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+              {Array.from({ length: 12 }, (_, i) => (
+                <path
+                  key={i}
+                  d={`M 930 0 V ${260 + i * 23} Q 930 600 ${180 + i * 65} 600 H 0`}
+                />
+              ))}
+              <g className="light-dust">
+                {Array.from({ length: 54 }, (_, i) => (
+                  <circle
+                    key={i}
+                    cx={805 + (i * 73) % 183}
+                    cy={145 + (i * i * 17 + 53 * i) % 448}
+                    r={0.55 + (i % 4) * 0.32}
+                  />
+                ))}
+              </g>
+            </svg>
+            <div className="beam" />
+          </div>
+          <div className="hero-person">
+            <div className="avatar">
+              <Image src="/images/face.JPG" alt="" fill sizes="64px" loading="eager" />
+            </div>
+            <strong>{profile.name}</strong>
+            <span>{profile.role}</span>
+          </div>
           <h1 id="hero-title">
             복잡한 요구를,
             <br />
-            <span>작동하는 제품으로.</span>
+            작동하는 제품으로<span>.</span>
           </h1>
-        </div>
-        <div className="hero-bottom">
-          <div className="hero-person">
-            <div className="avatar">
-              <Image
-                src="/images/face.JPG"
-                alt="이명필"
-                fill
-                unoptimized
-                loading="eager"
-              />
-            </div>
-            <div>
-              <strong>이명필</strong>
-              <span>{profile.role}</span>
-            </div>
-          </div>
-          <div className="hero-intro">
-            <p>
-              고객의 업무 문제를 AI 제품으로 구현합니다.
-              <br />
-              요구사항을 구체화하고 핵심 기능을 개발해,
-              <br className="desktop-break" /> 기존 시스템 연동과 배포까지 연결합니다.
-            </p>
-            <div className="button-row">
-              <a href="#work" className="button button-primary">
-                프로젝트 살펴보기 <Arrow />
-              </a>
-              <a
-                href="/resume.pdf"
-                download="이명필-이력서.pdf"
-                className="button button-quiet"
-              >
-                이력서 다운로드 <span aria-hidden="true">↓</span>
-              </a>
-            </div>
+          <p>
+            고객의 업무 문제를 AI 제품으로 해결합니다.
+            <br />
+            요구사항 정의부터 개발과 배포까지 맡습니다.
+          </p>
+          <div className="button-row">
+            <a href="#work" className="button button-primary">
+              프로젝트 살펴보기 <Arrow />
+            </a>
+            <a
+              href="/resume.pdf"
+              download="이명필-이력서.pdf"
+              className="button button-quiet"
+            >
+              이력서 다운로드 <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
         <dl className="career-strip">
@@ -87,7 +91,7 @@ export default function Home() {
             </dd>
           </div>
           <div>
-            <dt>개발팀 기술 리딩</dt>
+            <dt>기술 리딩</dt>
             <dd>
               10<span>명 규모</span>
             </dd>
@@ -131,32 +135,9 @@ export default function Home() {
               <Link
                 className="project-art-link"
                 href={`/work/${project.slug}`}
-                aria-label={`${project.title} 사례 보기`}
               >
-                {project.productEvidence ? (
-                  <div
-                    className="project-visual project-product-preview"
-                    aria-hidden="true"
-                  >
-                    <div className="visual-heading">
-                      <span>실제 서비스 화면</span>
-                    </div>
-                    <div className="project-product-image">
-                      <Image
-                        src={project.productEvidence.src}
-                        width={project.productEvidence.width}
-                        height={project.productEvidence.height}
-                        alt=""
-                        unoptimized
-                      />
-                    </div>
-                    <div className="visual-caption">
-                      <span>계열사 AI 업무 플랫폼</span>
-                    </div>
-                  </div>
-                ) : (
-                  <ProjectVisual slug={project.slug} />
-                )}
+                <span className="sr-only">{project.title} 사례 보기</span>
+                <ProjectPreview project={project} />
                 <span className="art-link-arrow">
                   <Arrow diagonal />
                 </span>
